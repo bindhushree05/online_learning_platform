@@ -15,7 +15,7 @@ function Courses() {
   useEffect(() => {
     const fetchCourses = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/courses");
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/api/courses`);
 
         if (!response.ok) {
           throw new Error("Unable to fetch courses");

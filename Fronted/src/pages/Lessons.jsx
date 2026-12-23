@@ -35,7 +35,7 @@ function Lessons() {
         }
 
         const response = await fetch(
-          `http://localhost:5000/api/courses/${id}/lessons`,
+          `${import.meta.env.VITE_API_URL}/api/courses/${id}/lessons`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -81,7 +81,7 @@ function Lessons() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/enrollments/${id}/lessons/${lessonId}/complete`,
+        `${import.meta.env.VITE_API_URL}/api/enrollments/${id}/lessons/${lessonId}/complete`,
         {
           method: "POST",
           headers: {
